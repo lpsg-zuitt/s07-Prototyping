@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Electric Vehicles Work</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    section {
+      margin: 2rem 0;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: #2563eb;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #475569;
+    }
+
+    svg {
+      display: block;
+      margin: 2rem auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>How Electric Vehicles Work</h1>
+    <p>Understanding the 3 simple steps that power EVs</p>
+  </header>
+
+  <main>
+    <!-- SVG Diagram with animations -->
+    <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="batteryGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="motorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="brakeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+        </linearGradient>
+        <radialGradient id="wheelGradient">
+          <stop offset="0%" style="stop-color:#1f2937;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#374151;stop-opacity:1" />
+        </radialGradient>
+        <!-- Arrowheads -->
+        <marker id="arrowhead1" markerWidth="12" markerHeight="12" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 12 3.5, 0 7" fill="#64748b" />
+        </marker>
+        <marker id="arrowhead2" markerWidth="12" markerHeight="12" refX="10" refY="3.5" orient="auto">
+          <polygon points="0 0, 12 3.5, 0 7" fill="#64748b" />
+        </marker>
+        <marker id="rotationArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#fbbf24" />
+        </marker>
+        <marker id="energyArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#10b981" />
+        </marker>
+      </defs>
+
+      <!-- Background -->
+      <rect width="900" height="500" fill="#f1f5f9"/>
+
+      <!-- STEP 1: Battery -->
+      <g>
+        <rect x="50" y="100" width="200" height="280" fill="#fff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
+        <text x="150" y="130" font-size="20" font-weight="bold" fill="#1e293b" text-anchor="middle">STEP 1</text>
+        <rect x="90" y="160" width="120" height="80" fill="url(#batteryGradient)" stroke="#059669" stroke-width="3" rx="5"/>
+        <text x="150" y="310" font-size="16" font-weight="bold" fill="#10b981" text-anchor="middle">Battery Power</text>
+      </g>
+
+      <!-- Animated Arrow 1 -->
+      <path d="M 260 240 L 330 240" stroke="#64748b" stroke-width="4" fill="none" marker-end="url(#arrowhead1)"
+            stroke-dasharray="80" stroke-dashoffset="80">
+        <animate attributeName="stroke-dashoffset" from="80" to="0" dur="1.5s" repeatCount="indefinite" />
+      </path>
+
+      <!-- STEP 2: Motor -->
+      <g>
+        <rect x="350" y="100" width="200" height="280" fill="#fff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
+        <text x="450" y="130" font-size="20" font-weight="bold" fill="#1e293b" text-anchor="middle">STEP 2</text>
+        <!-- Motor circle -->
+        <circle cx="450" cy="210" r="50" fill="url(#motorGradient)" stroke="#2563eb" stroke-width="3"/>
+        <circle cx="450" cy="210" r="10" fill="#1e40af"/>
+        <!-- Rotate animation -->
+        <animateTransform attributeName="transform" attributeType="XML" type="rotate"
+          from="0 450 210" to="360 450 210" dur="3s" repeatCount="indefinite"/>
+        <text x="450" y="285" font-size="16" font-weight="bold" fill="#3b82f6" text-anchor="middle">Electric Motor</text>
+      </g>
+
+      <!-- Animated Arrow 2 -->
+      <path d="M 560 240 L 630 240" stroke="#64748b" stroke-width="4" fill="none" marker-end="url(#arrowhead2)"
+            stroke-dasharray="80" stroke-dashoffset="80">
+        <animate attributeName="stroke-dashoffset" from="80" to="0" dur="1.5s" begin="0.5s" repeatCount="indefinite" />
+      </path>
+
+      <!-- STEP 3: Braking -->
+      <g>
+        <rect x="650" y="100" width="200" height="280" fill="#fff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
+        <text x="750" y="130" font-size="20" font-weight="bold" fill="#1e293b" text-anchor="middle">STEP 3</text>
+        <circle cx="720" cy="200" r="40" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+        <rect x="755" y="180" width="30" height="40" fill="url(#brakeGradient)" stroke="#d97706" stroke-width="2" rx="3"/>
+        <text x="750" y="310" font-size="16" font-weight="bold" fill="#f59e0b" text-anchor="middle">Regenerative Braking</text>
+      </g>
+
+      <!-- Animated Return Arrow -->
+      <path d="M 750 390 Q 750 440, 450 440 Q 150 440, 150 390" 
+            stroke="#10b981" stroke-width="3" fill="none" stroke-dasharray="10,6">
+        <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+
+    <!-- Step descriptions -->
+    <section>
+      <h2>Step 1: Battery Power</h2>
+      <p>EVs store electricity in rechargeable batteries that supply energy to the motor.</p>
+    </section>
+
+    <section>
+      <h2>Step 2: Electric Motor</h2>
+      <p>The motor converts electrical energy into mechanical motion, spinning the wheels.</p>
+    </section>
+
+    <section>
+      <h2>Step 3: Regenerative Braking</h2>
+      <p>During braking, kinetic energy is captured and sent back to recharge the battery.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Electric Vehicle Learning | Clean Energy Future
+  </footer>
+</body>
+</html>
